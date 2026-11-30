@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+uploads/*
+!uploads/.gitkeep
+
+.env
+.env.*
+!.env.example
+dataset/
+Pictures/
+static/images
