@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Settings | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow green-eyebrow">APP SETTINGS</div><h1>Settings</h1><p class="muted">Configure language, notifications, and voice controls.</p></div><span class="page-icon">⚙</span></div>
+<section class="panel" style="max-width:700px">
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="language">Language</label><select id="language" name="language"><option value="en" {% if not profile or profile['language']=='en' %}selected{% endif %}>English</option><option value="hi" {% if profile and profile['language']=='hi' %}selected{% endif %}>हिंदी</option></select>
+    <label><input type="checkbox" name="notifications" value="1" {% if not profile or profile['notifications'] %}checked{% endif %}> Weather and crop reminders</label>
+    <label><input type="checkbox" name="voice_enabled" value="1" {% if not profile or profile['voice_enabled'] %}checked{% endif %}> Voice input and text-to-speech</label>
+    <button class="primary-btn" type="submit">Save settings <span>→</span></button>
+  </form>
+</section>
+{% endblock %}

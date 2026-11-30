@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Fertilizer Recommendation | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow green-eyebrow">NUTRIENT GUIDANCE</div>
+    <h1>Fertilizer recommendation</h1>
+    <p class="muted">A first-pass soil screening guide—not a fertilizer dose calculator.</p>
+  </div>
+  <span class="page-icon" aria-hidden="true">🌱</span>
+</div>
+
+<div class="content-grid two-col">
+  <section class="panel">
+    <div class="panel-heading">
+      <span class="panel-icon" aria-hidden="true">🧪</span>
+      <div><h2>Crop and soil readings</h2><p>Copy NPK values and units exactly from your soil test report.</p></div>
+    </div>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="crop">Crop name</label>
+      <input id="crop" type="text" name="crop" value="{{ form_values.get('crop', '') }}" placeholder="e.g. Wheat" maxlength="80" required>
+      <div class="field-pair">
+        <div><label for="nitrogen">Nitrogen (N)</label><input id="nitrogen" type="number" name="nitrogen" min="0" max="1000" step="any" value="{{ form_values.get('nitrogen', '') }}" placeholder="e.g. 120" required></div>
+        <div><label for="phosphorus">Phosphorus (P)</label><input id="phosphorus" type="number" name="phosphorus" min="0" max="1000" step="any" value="{{ form_values.get('phosphorus', '') }}" placeholder="e.g. 35" required></div>
+      </div>
+      <div class="field-pair">
+        <div><label for="potassium">Potassium (K)</label><input id="potassium" type="number" name="potassium" min="0" max="1000" step="any" value="{{ form_values.get('potassium', '') }}" placeholder="e.g. 150" required></div>
+        <div><label for="ph">Soil pH</label><input id="ph" type="number" name="ph" min="0" max="14" step="any" value="{{ form_values.get('ph', '') }}" placeholder="e.g. 6.5" required></div>
+      </div>
+      <div class="hint-box"><b>Before you submit:</b> the portal does not know or convert your NPK units. Keep all three values in the same units shown on the report. If the units are missing or unclear, ask the lab or KVK first.</div>
+      <button class="primary-btn" type="submit">Review soil readings <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <span class="panel-icon" aria-hidden="true">🪴</span>
+      <div><h2>{{ (form_values.get('crop') or 'Your crop')|title }}</h2><p>Screening notes from the values you entered</p></div>
+    </div>
+    {% if recommendations %}
+      <div class="notice-box">
+        <b>What the screen noticed</b>
+        <ul class="recommendation-list">{% for item in recommendations %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      {% if assessment %}
+      <h3 class="fertilizer-subheading">Reading-by-reading view</h3>
+      <div class="fertilizer-assessment">
+        {% for item in assessment %}
+        <article class="assessment-card">
+          <div class="assessment-heading"><b>{{ item.label }}</b><span>{{ item.status }}</span></div>
+          <div class="assessment-value">{{ item.value }}</div>
+          <p>{{ item.detail }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="notice-box warning-box"><b>Important</b><p>This screen does not prove that nutrients are sufficient or deficient and does not provide product amounts, timing, or application rates. Do not apply fertilizer from this result alone.</p></div>
+    {% else %}
+      <div class="empty-state"><div aria-hidden="true">🌿</div><h3>Your soil review will appear here</h3><p>Enter all four values from your soil report, then submit to see how this basic screening method reads them.</p></div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel fertilizer-method-panel">
+  <div class="panel-heading"><span class="panel-icon" aria-hidden="true">ⓘ</span><div><h2>How this method works</h2><p>Understand what the portal checks—and what it cannot determine.</p></div></div>
+  <div class="method-summary">
+    <p>The portal compares the raw NPK values with simple demonstration triggers: <b>N below 50, P below 40, and K below 40</b> in the unit entered. It flags pH below 6, above 8, and the exact upper boundary of 8. These are broad screening rules, not universal soil-health standards.</p>
+    <p><b>The crop name is saved to label your record, but this version does not use it to change the thresholds.</b> It also does not convert units or calculate a fertilizer dose. “Not flagged” means only that a value did not cross a portal trigger—it does not mean “balanced.”</p>
+  </div>
+  <div class="fertilizer-method-grid">
+    <article class="method-card">
+      <h3>What you should do</h3>
+      <ol>
+        <li>Use a recent soil-lab report or Soil Health Card from a representative field sample.</li>
+        <li>Enter the crop name and copy N, P, K in the same units printed on that report; enter its pH value.</li>
+        <li>Read any flag as a prompt to verify the report—not as an instruction to apply Urea, DAP, potash, lime, or compost.</li>
+        <li>Ask your local KVK/agriculture officer for crop-, stage-, soil-, and area-specific rates and timing.</li>
+        <li>Follow the product label and local advice; avoid excess application and protect nearby water sources.</li>
+      </ol>
+    </article>
+    <article class="method-card pros-card">
+      <h3>Advantages</h3>
+      <ul>
+        <li>Quick first review of four entered indicators (N, P, K, and pH).</li>
+        <li>Can help you prepare questions for a soil lab or agriculture officer.</li>
+        <li>Does not invent a fertilizer quantity when required field information is missing.</li>
+      </ul>
+    </article>
+    <article class="method-card limits-card">
+      <h3>Limitations / disadvantages</h3>
+      <ul>
+        <li>NPK units and laboratory methods vary; this tool does not identify or convert them.</li>
+        <li>Fixed demonstration thresholds are not tailored to crop, growth stage, soil type, field area, or local recommendations.</li>
+        <li>It does not account for salinity, organic matter, recent applications, irrigation, or other soil constraints.</li>
+        <li>It cannot confirm a deficiency, predict yield, recommend a product rate, or replace a lab test and local advice.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="weather-disclaimer">For decisions and application rates, use your official soil-test recommendations and consult a qualified local agriculture professional.</p>
+</section>
+{% endblock %}

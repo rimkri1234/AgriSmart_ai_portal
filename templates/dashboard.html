@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow green-eyebrow">FARM OVERVIEW</div>
+    <h1>Good day, {{ farmer['name'].split()[0] }} <span class="wave">✦</span></h1>
+    <p class="muted">Here's your farming workspace at a glance.</p>
+  </div>
+  <div class="date-chip">▦ &nbsp; {{ now if now else "Your farm dashboard" }}</div>
+</div>
+
+<div class="hero-banner">
+  <div>
+    <span class="hero-label">AGRICULTURE, MADE SMARTER</span>
+    <h2>Healthy crops start<br>with informed decisions.</h2>
+    <p>Explore your farm tools and take the next step with confidence.</p>
+    <a href="{{ url_for('disease') }}" class="hero-link">Check crop health <span>↗</span></a>
+  </div>
+  <div class="hero-orbit orbit-one"></div>
+  <div class="hero-orbit orbit-two"></div>
+  <div class="hero-plant">♧</div>
+  <div class="hero-leaf leaf-a">❧</div>
+  <div class="hero-leaf leaf-b">❧</div>
+</div>
+
+<div class="stat-grid">
+  <a class="stat-card" href="{{ url_for('disease') }}">
+    <div class="stat-top"><span class="stat-icon mint">🌿</span><span class="stat-arrow">↗</span></div>
+    <p>Plant Disease Detection</p><h3>AI analysis</h3><small>Upload a leaf image</small>
+  </a>
+  <a class="stat-card" href="{{ url_for('weather') }}">
+    <div class="stat-top"><span class="stat-icon blue">⛅</span><span class="stat-arrow">↗</span></div>
+    <p>Weather Information</p><h3>Live forecast</h3><small>Search any location</small>
+  </a>
+  <a class="stat-card" href="{{ url_for('soil') }}">
+    <div class="stat-top"><span class="stat-icon gold">♧</span><span class="stat-arrow">↗</span></div>
+    <p>Soil Health</p><h3>{{ soil_count }} <small>saved checks</small></h3><small>Record soil readings</small>
+  </a>
+  <a class="stat-card" href="{{ url_for('chatbot') }}">
+    <div class="stat-top"><span class="stat-icon mint">💬</span><span class="stat-arrow">↗</span></div>
+    <p>Bilingual AI Chat</p><h3>{{ chat_count }} <small>messages saved</small></h3><small>Ask in Hindi or English</small>
+  </a>
+  <a class="stat-card" href="{{ url_for('crop_recommendation') }}">
+    <div class="stat-top"><span class="stat-icon gold">🌾</span><span class="stat-arrow">↗</span></div>
+    <p>Crop Planning</p><h3>{{ crop_count }} <small>recommendations</small></h3><small>Analyze NPK and climate</small>
+  </a>
+  <a class="stat-card" href="{{ url_for('schemes') }}">
+    <div class="stat-top"><span class="stat-icon purple">🏛️</span><span class="stat-arrow">↗</span></div>
+    <p>Government Schemes</p><h3>Farmer support</h3><small>Explore official resources</small>
+  </a>
+</div>
+
+<div class="section-heading">
+  <div><h2>Your farming tools</h2><p class="muted">Choose a module to get started.</p></div>
+  <span class="subtle-tag">ALL MODULES</span>
+</div>
+
+<div class="module-grid">
+  <a class="module-card" href="{{ url_for('disease') }}"><span class="module-symbol">🌿</span><div><h3>Plant disease detection</h3><p>Tomato AI analysis plus symptom references for other crops.</p><span class="text-link">Open tool →</span></div></a>
+  <a class="module-card" href="{{ url_for('weather') }}"><span class="module-symbol blue-symbol">⛅</span><div><h3>Weather information</h3><p>See local conditions and a detailed seven-day forecast.</p><span class="text-link">Open tool →</span></div></a>
+  <a class="module-card" href="{{ url_for('soil') }}"><span class="module-symbol gold-symbol">♧</span><div><h3>Soil health records</h3><p>Save NPK and pH readings for your farm.</p><span class="text-link">Open tool →</span></div></a>
+  <a class="module-card" href="{{ url_for('chatbot') }}"><span class="module-symbol mint-symbol">💬</span><div><h3>Bilingual AI chatbot</h3><p>Ask farming questions in Hindi or English.</p><span class="text-link">Open tool →</span></div></a>
+  <a class="module-card" href="{{ url_for('fertilizer') }}"><span class="module-symbol gold-symbol">🌱</span><div><h3>Fertilizer recommendation</h3><p>Get fertilizer suggestions based on soil nutrients.</p><span class="text-link">Open tool →</span></div></a>
+  <a class="module-card" href="{{ url_for('crop_recommendation') }}"><span class="module-symbol mint-symbol">🌾</span><div><h3>Crop recommendation</h3><p>Recommend suitable crops using AI predictions.</p><span class="text-link">Open tool →</span></div></a>
+  <a class="module-card" href="{{ url_for('schemes') }}"><span class="module-symbol purple-symbol">🏛️</span><div><h3>Government schemes</h3><p>Find official farmer scheme information.</p><span class="text-link">Open tool →</span></div></a>
+  <a class="module-card" href="{{ url_for('farm_map') }}"><span class="module-symbol mint-symbol">⌖</span><div><h3>Farm map</h3><p>View or locate your farm using GPS and a map.</p><span class="text-link">Open tool →</span></div></a>
+</div>
+
+<div class="dashboard-note">
+  <span>✦</span>
+  <div><b>A quick note</b><p>AI results are decision-support only. Confirm crop treatment and soil recommendations with a qualified local agriculture officer.</p></div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Farmer Login | AgriSmart AI{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+ <div class="auth-visual"><div class="auth-brand"><span class="brand-mark">✳</span> AgriSmart <b>AI</b></div><div class="visual-copy"><span class="eyebrow">GROW SMARTER. FARM BETTER.</span><h1>Your farm.<br><em>Your future.</em></h1><p>One intelligent workspace for crop health, weather insights, soil information and farmer support.</p><div class="visual-stats"><div><b>01</b><small>Crop insights</small></div><div><b>02</b><small>Weather updates</small></div><div><b>03</b><small>Soil records</small></div></div></div><div class="leaf-art">❋</div><div class="visual-foot">BUILT FOR FARMERS · DESIGNED FOR GROWTH</div></div>
+ <div class="auth-panel"><div class="auth-form-wrap"><div class="mobile-brand">✳ AgriSmart AI</div><div class="form-kicker">WELCOME BACK</div><h2>Farmer login</h2><p class="muted">Enter your farmer ID and password to continue.</p>
+ <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Farmer ID</label><input name="farmer_id" placeholder="e.g. FARM12AB34" required autocomplete="username"><label>Password</label><input type="password" name="password" placeholder="Enter your password" required maxlength="128" autocomplete="current-password"><button class="primary-btn" type="submit">Sign in to dashboard <span>→</span></button></form>
+ <div class="auth-divider"><span>NEW TO AGRISMART?</span></div><a class="secondary-btn" href="{{ url_for('register') }}">Create farmer account <span>＋</span></a><p class="secure-note">♧ &nbsp; Your account password is stored securely as a hash.</p></div><div class="auth-bottom">© 2026 AgriSmart AI · Farmer support portal</div></div>
+</div>
+{% endblock %}

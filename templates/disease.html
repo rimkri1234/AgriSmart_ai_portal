@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Crop Disease | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow green-eyebrow">CROP HEALTH</div>
+    <h1>Plant Disease Detection</h1>
+    <p class="muted">Upload a clear leaf photo. AI image diagnosis is currently available for tomato; other crops include reference symptom guides.</p>
+  </div>
+  <span class="page-icon" aria-hidden="true">🍃</span>
+</div>
+<div class="notice-box">
+  <b>About crop coverage</b>
+  <p>The local AI model was trained only on tomato images. Wheat, potato, maize, and rice are available as symptom references, not AI diagnoses. For soil photos and nutrient guidance, open <a class="text-link" href="{{ url_for('soil') }}">Soil Health →</a></p>
+</div>
+<div class="content-grid two-col">
+  <section class="panel">
+    <div class="panel-heading">
+      <span class="panel-icon" aria-hidden="true">🌿</span>
+      <div><h2>Upload leaf image</h2><p>JPG, PNG or WEBP · Up to 8 MB</p></div>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="crop-select">Select crop</label>
+      <select id="crop-select" name="crop" required>
+        {% for crop in crop_options %}
+        <option value="{{ crop }}" {% if crop == selected_crop %}selected{% endif %}>{{ crop }}</option>
+        {% endfor %}
+      </select>
+      <label for="leaf-image">Leaf photograph</label>
+      <input id="leaf-image" type="file" name="leaf_image" accept=".jpg,.jpeg,.png,.webp" required>
+      <div class="hint-box">Tip: use a well-lit, in-focus photo showing the affected leaf. Only tomato photos are currently processed by the AI model.</div>
+      <button class="primary-btn" type="submit">Analyze image <span>→</span></button>
+    </form>
+  </section>
+
+  <section class="panel result-panel">
+    <div class="panel-heading">
+      <span class="panel-icon" aria-hidden="true">🔎</span>
+      <div><h2>Analysis result</h2><p>Your latest upload or crop reference</p></div>
+    </div>
+    {% if image_url %}<img class="uploaded-preview" src="{{ image_url }}" alt="Uploaded crop leaf">{% endif %}
+    {% if result %}
+      {% if result.error %}
+      <div class="notice-box warning-box">{{ result.error }}</div>
+      {% else %}
+      <div class="prediction">
+        <span class="prediction-label">MODEL PREDICTION</span>
+        <h3>{{ result.title }}</h3>
+        <div class="confidence"><span>Model confidence</span><b>{{ result.confidence }}%</b></div>
+        <div class="progress"><i style="width: {{ result.confidence }}%"></i></div>
+        <p>{{ result.note }}</p>
+      </div>
+      {% endif %}
+      {% if result.description %}<div class="notice-box"><b>What this means</b><p>{{ result.description }}</p></div>{% endif %}
+    {% else %}
+      <div class="empty-state">
+        <div aria-hidden="true">🍅</div>
+        <h3>Choose a crop to get started</h3>
+        <p>Tomato supports AI image analysis. Other crops show general symptom references below.</p>
+      </div>
+    {% endif %}
+    {% if crop_guidance %}
+    <div class="crop-reference">
+      <h3>Common {{ selected_crop }} issues · reference only</h3>
+      <p class="muted">These are general symptoms to look for, not a diagnosis of the uploaded image.</p>
+      <ul>
+        {% for name, symptom in crop_guidance %}
+        <li><b>{{ name }}:</b> {{ symptom }}</li>
+        {% endfor %}
+      </ul>
+      <p class="weather-disclaimer">For confirmation and treatment advice, consult your local KVK or agriculture officer.</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

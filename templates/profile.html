@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Profile & Settings | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow green-eyebrow">FARMER PROFILE</div><h1>Profile & settings</h1><p class="muted">Save your farm and communication preferences.</p></div><span class="page-icon">●</span></div>
+<form method="post" class="content-grid two-col">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <section class="panel">
+    <div class="panel-heading"><span class="panel-icon">●</span><div><h2>Personal information</h2><p>Linked to {{ farmer['farmer_id'] }}</p></div></div>
+    <div class="form-stack">
+      <label>Full name</label><input value="{{ farmer['name'] }}" disabled>
+      <label for="location">Farm location</label><input id="location" name="location" value="{{ profile['location'] if profile else '' }}" placeholder="Village, district, state">
+      <label for="farm_size">Farm size</label><input id="farm_size" name="farm_size" value="{{ profile['farm_size'] if profile else '' }}" placeholder="e.g. 2 acres">
+      <label for="primary_crops">Primary crops</label><input id="primary_crops" name="primary_crops" value="{{ profile['primary_crops'] if profile else '' }}" placeholder="e.g. Rice, tomato, wheat">
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><span class="panel-icon">⚙</span><div><h2>Preferences</h2><p>Used across your workspace</p></div></div>
+    <div class="form-stack">
+      <label for="language">Preferred language</label><select id="language" name="language"><option value="en" {% if not profile or profile['language']=='en' %}selected{% endif %}>English</option><option value="hi" {% if profile and profile['language']=='hi' %}selected{% endif %}>हिंदी</option></select>
+      <label><input type="checkbox" name="notifications" value="1" {% if not profile or profile['notifications'] %}checked{% endif %}> Enable reminders and notifications</label>
+      <label><input type="checkbox" name="voice_enabled" value="1" {% if not profile or profile['voice_enabled'] %}checked{% endif %}> Enable voice input and speech</label>
+      <button class="primary-btn" type="submit">Save profile <span>→</span></button>
+    </div>
+  </section>
+</form>
+{% endblock %}

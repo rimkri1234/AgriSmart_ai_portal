@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+{% block title %}Bilingual AI Chatbot | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow green-eyebrow">BILINGUAL CONVERSATIONAL ASSISTANT</div>
+    <h1>AI Farm Chatbot (हिंदी / English)</h1>
+    <p class="muted">Ask agricultural questions by typing or using the Voice Mic in Hindi or English.</p>
+  </div>
+  <span class="page-icon" aria-hidden="true">💬</span>
+</div>
+
+<div class="chatbot-layout">
+  <section class="panel chat-panel">
+    <div class="chat-toolbar">
+      <div class="lang-pills" role="group" aria-label="Response language">
+        <button type="button" class="lang-pill active" data-lang="auto">Auto</button>
+        <button type="button" class="lang-pill" data-lang="en">English</button>
+        <button type="button" class="lang-pill" data-lang="hi">हिंदी</button>
+      </div>
+      <div class="chat-actions">
+        <label style="font-size:11px; color:#5a705d; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="autoSpeakToggle"> Auto-Speak (🔊)
+        </label>
+        <button type="button" id="clearChatBtn" class="ghost-btn">Clear chat</button>
+      </div>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+      {% if not history %}
+      <div class="chat-msg bot">
+        <div class="chat-bubble">
+          नमस्ते {{ farmer_name if farmer_name else session.get('farmer_name', 'Farmer') }}! मैं AgriSmart द्विभाषी AI सहायक हूँ। आप मुझसे हिंदी या अंग्रेजी में लिखकर या माइक (🎙️) दबाकर बोलकर खेती से जुड़े सवाल पूछ सकते हैं।<br><br>
+          Hello! Ask me anything about crops, soil NPK/pH, fertilizers, plant diseases, irrigation, or government schemes.
+        </div>
+        <div class="chat-meta">
+          <span>Bilingual Knowledge Base</span>
+          <button type="button" class="speak-btn" data-lang="hi" onclick="speakText(this)">🔊 सुनें</button>
+        </div>
+      </div>
+      {% else %}
+        {% for item in history %}
+        <div class="chat-msg user">
+          <div class="chat-bubble">{{ item['query'] }}</div>
+          <div class="chat-meta"><span>{{ item['created_at'] }}</span></div>
+        </div>
+        <div class="chat-msg bot">
+          <div class="chat-bubble">{{ item['response'] }}</div>
+          <div class="chat-meta">
+            <span>{{ 'हिंदी' if item['language'] == 'hi' else 'English' }} • {{ item['category'] }}</span>
+            <button type="button" class="speak-btn" data-lang="{{ item['language'] }}" onclick="speakText(this)">
+              {{ '🔊 सुनें' if item['language'] == 'hi' else '🔊 Listen' }}
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <form id="chatForm" class="chat-input-bar">
+      <div class="voice-status">
+        <span id="voiceStatusText">🎙️ Click the mic to speak in Hindi or English</span>
+        <label style="display:flex; align-items:center; gap:5px;">
+          Mic language:
+          <select id="voiceLangSelect" class="voice-lang-select" aria-label="Voice recognition language">
+            <option value="hi-IN" selected>हिंदी (hi-IN)</option>
+            <option value="en-IN">English (en-IN)</option>
+          </select>
+        </label>
+      </div>
+      <div class="chat-input-row">
+        <button type="button" id="micBtn" class="mic-btn" title="Speak with Voice Mic" aria-label="Voice Microphone">🎙️</button>
+        <input id="chatInput" type="text" maxlength="500" placeholder="अपना सवाल लिखें या माइक से बोलें... / Type or speak your question..." autocomplete="off" required>
+        <button type="submit" id="sendBtn" class="send-btn">Send →</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="panel">
+    <div class="panel-heading">
+      <span class="panel-icon" aria-hidden="true">🌾</span>
+      <div>
+        <h2>Quick sample questions</h2>
+        <p>Click any question to test Hindi &amp; English retrieval</p>
+      </div>
+    </div>
+
+    <strong style="font-size:11px; color:#3b6641;">हिंदी प्रश्न (Hindi)</strong>
+    <div class="prompt-chips">
+      <button type="button" class="prompt-chip" data-q="गेहूं की बुवाई और सिंचाई का सही समय क्या है?">गेहूं की बुवाई और सिंचाई का सही समय क्या है?</button>
+      <button type="button" class="prompt-chip" data-q="टमाटर का अगेती झुलसा रोग कैसे रोकें?">टमाटर का अगेती झुलसा रोग कैसे रोकें?</button>
+      <button type="button" class="prompt-chip" data-q="यूरिया, डीएपी और पोटाश खाद का सही उपयोग कैसे करें?">यूरिया, डीएपी और पोटाश खाद का सही उपयोग कैसे करें?</button>
+      <button type="button" class="prompt-chip" data-q="किसानों के लिए प्रमुख सरकारी योजनाएं कौन सी हैं?">किसानों के लिए प्रमुख सरकारी योजनाएं कौन सी हैं?</button>
+    </div>
+
+    <div style="margin-top:16px;">
+      <strong style="font-size:11px; color:#3b6641;">English Questions</strong>
+      <div class="prompt-chips">
+        <button type="button" class="prompt-chip" data-q="What are the main crop seasons in India?">What are the main crop seasons in India?</button>
+        <button type="button" class="prompt-chip" data-q="What is ideal soil pH and how to fix acidic soil?">What is ideal soil pH and how to fix acidic soil?</button>
+        <button type="button" class="prompt-chip" data-q="How to identify and control Late Blight?">How to identify and control Late Blight?</button>
+        <button type="button" class="prompt-chip" data-q="Which irrigation methods save water?">Which irrigation methods save water?</button>
+      </div>
+    </div>
+
+    <div class="hint-box" style="margin-top:16px;">
+      <b>Note:</b> Answers are retrieved from a curated agricultural knowledge base for decision support. Always confirm chemical dosages with your local KVK or agriculture officer.
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+  const chatMessages = document.getElementById("chatMessages");
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const micBtn = document.getElementById("micBtn");
+  const voiceStatusText = document.getElementById("voiceStatusText");
+  const voiceLangSelect = document.getElementById("voiceLangSelect");
+  const autoSpeakToggle = document.getElementById("autoSpeakToggle");
+  const clearChatBtn = document.getElementById("clearChatBtn");
+  const langPills = document.querySelectorAll(".lang-pill");
+
+  let selectedLang = "auto";
+
+  function scrollToBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  scrollToBottom();
+
+  langPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      langPills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      selectedLang = pill.dataset.lang;
+      if (selectedLang === "hi") voiceLangSelect.value = "hi-IN";
+      if (selectedLang === "en") voiceLangSelect.value = "en-IN";
+    });
+  });
+
+  function appendMessage(role, text, metaLabel, langCode) {
+    const wrapper = document.createElement("div");
+    wrapper.className = `chat-msg ${role}`;
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = text;
+    wrapper.appendChild(bubble);
+
+    const meta = document.createElement("div");
+    meta.className = "chat-meta";
+    const span = document.createElement("span");
+    span.textContent = metaLabel;
+    meta.appendChild(span);
+
+    if (role === "bot") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "speak-btn";
+      btn.dataset.lang = langCode || "en";
+      btn.textContent = langCode === "hi" ? "🔊 सुनें" : "🔊 Listen";
+      btn.addEventListener("click", () => speakRaw(text, langCode));
+      meta.appendChild(btn);
+    }
+
+    wrapper.appendChild(meta);
+    chatMessages.appendChild(wrapper);
+    scrollToBottom();
+    return wrapper;
+  }
+
+  function speakRaw(text, langCode) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = langCode === "hi" ? "hi-IN" : "en-IN";
+    utter.rate = 0.98;
+    window.speechSynthesis.speak(utter);
+  }
+
+  window.speakText = function (btn) {
+    const msg = btn.closest(".chat-msg");
+    const bubble = msg ? msg.querySelector(".chat-bubble") : null;
+    if (bubble) speakRaw(bubble.textContent.trim(), btn.dataset.lang);
+  };
+
+  async function submitQuery(queryText) {
+    const clean = queryText.trim();
+    if (!clean) return;
+
+    appendMessage("user", clean, "Just now");
+    chatInput.value = "";
+    sendBtn.disabled = true;
+
+    const typingNode = appendMessage("bot", "Thinking... / उत्तर खोजा जा रहा है...", "Processing", "en");
+
+    try {
+      const res = await fetch("{{ url_for('api_chat_ask') }}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": csrfToken
+        },
+        body: JSON.stringify({ query: clean, language: selectedLang })
+      });
+
+      const data = await res.json();
+      typingNode.remove();
+
+      if (!res.ok) {
+        appendMessage("bot", data.error || "Unable to process request.", "Error", "en");
+        return;
+      }
+
+      const langLabel = data.language === "hi" ? "हिंदी" : "English";
+      const meta = `${langLabel} • ${data.category} • ${data.response_time_ms} ms`;
+      appendMessage("bot", data.reply, meta, data.language);
+
+      if (autoSpeakToggle.checked) {
+        speakRaw(data.reply, data.language);
+      }
+    } catch (err) {
+      typingNode.remove();
+      appendMessage("bot", "Network error while contacting the chatbot API.", "Error", "en");
+    } finally {
+      sendBtn.disabled = false;
+      chatInput.focus();
+    }
+  }
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    submitQuery(chatInput.value);
+  });
+
+  document.querySelectorAll(".prompt-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      submitQuery(chip.dataset.q);
+    });
+  });
+
+  clearChatBtn.addEventListener("click", async () => {
+    if (!confirm("Clear your chat history? / क्या आप चैट इतिहास साफ़ करना चाहते हैं?")) return;
+    try {
+      const res = await fetch("{{ url_for('api_chat_clear') }}", {
+        method: "POST",
+        headers: { "X-CSRFToken": csrfToken }
+      });
+      if (res.ok) {
+        window.location.reload();
+      }
+    } catch (err) {
+      alert("Could not clear chat history.");
+    }
+  });
+
+  // Web Speech API Voice Microphone (Hindi & English)
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let isListening = false;
+  let isStarting = false;
+  let voiceQuerySubmitted = false;
+
+  if (!SpeechRecognition) {
+    micBtn.disabled = true;
+    micBtn.title = "Voice input requires Chrome or Edge browser";
+    voiceStatusText.textContent = "⚠️ Voice mic is supported in Chrome / Edge browsers.";
+  } else {
+    recognition = new SpeechRecognition();
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      isStarting = false;
+      isListening = true;
+      voiceQuerySubmitted = false;
+      micBtn.classList.add("listening");
+      const modeText = voiceLangSelect.value === "hi-IN" ? "हिंदी सुन रहा हूँ..." : "Listening in English...";
+      voiceStatusText.textContent = `🔴 ${modeText}`;
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = Array.from(event.results, (result) => result[0].transcript).join("").trim();
+      chatInput.value = transcript.trim();
+      const lastResult = event.results[event.results.length - 1];
+      if (lastResult && lastResult.isFinal && transcript && !voiceQuerySubmitted) {
+        voiceQuerySubmitted = true;
+        submitQuery(transcript);
+      }
+    };
+
+    recognition.onerror = (event) => {
+      const msg = event.error === "not-allowed"
+        ? "Microphone permission denied. Please allow mic access in browser settings."
+        : event.error === "service-not-allowed"
+          ? "Speech recognition is blocked by browser settings."
+        : `Voice error: ${event.error}`;
+      voiceStatusText.textContent = `⚠️ ${msg}`;
+    };
+
+    recognition.onend = () => {
+      isStarting = false;
+      isListening = false;
+      micBtn.classList.remove("listening");
+      if (!voiceStatusText.textContent.startsWith("⚠️")) {
+        voiceStatusText.textContent = "🎙️ Click the mic to speak in Hindi or English";
+      }
+    };
+
+    micBtn.addEventListener("click", () => {
+      if (isListening) {
+        recognition.stop();
+        return;
+      }
+      if (isStarting) return;
+      recognition.lang = voiceLangSelect.value;
+      isStarting = true;
+      try {
+        recognition.start();
+      } catch (error) {
+        isStarting = false;
+        const detail = error instanceof Error ? error.message : String(error);
+        voiceStatusText.textContent = `⚠️ Could not start voice input: ${detail}`;
+      }
+    });
+  }
+})();
+</script>
+{% endblock %}

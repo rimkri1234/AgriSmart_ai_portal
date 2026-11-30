@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Crop Recommendation | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow green-eyebrow">CROP PLANNING</div><h1>Crop recommendation</h1><p class="muted">Enter soil and climate readings to get a model-based crop suggestion.</p></div>
+  <span class="page-icon">🌾</span>
+</div>
+<div class="content-grid two-col">
+  <section class="panel">
+    <div class="panel-heading"><span class="panel-icon">＋</span><div><h2>Farm conditions</h2><p>All fields are required</p></div></div>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field-pair">
+        <div><label>Nitrogen (N)</label><input type="number" name="nitrogen" min="0" max="1000" step="any" required></div>
+        <div><label>Phosphorus (P)</label><input type="number" name="phosphorus" min="0" max="1000" step="any" required></div>
+      </div>
+      <div class="field-pair">
+        <div><label>Potassium (K)</label><input type="number" name="potassium" min="0" max="1000" step="any" required></div>
+        <div><label>Soil pH</label><input type="number" name="ph" min="0" max="14" step="any" required></div>
+      </div>
+      <div class="field-pair">
+        <div><label>Temperature (°C)</label><input type="number" name="temperature" step="any" required></div>
+        <div><label>Humidity (%)</label><input type="number" name="humidity" min="0" max="100" step="any" required></div>
+      </div>
+      <label>Rainfall (mm)</label><input type="number" name="rainfall" min="0" step="any" required>
+      <button class="primary-btn" type="submit">Recommend crop <span>→</span></button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><span class="panel-icon">🌱</span><div><h2>Recommendation</h2><p>Model prediction for your inputs</p></div></div>
+    {% if prediction %}
+    <div class="prediction"><span class="prediction-label">SUITABLE CROP</span><h3>{{ prediction|title }}</h3><div class="notice-box"><p>This is decision support based on the local trained model. Confirm seed choice and sowing timing with a local agriculture officer.</p></div></div>
+    {% else %}
+    <div class="empty-state"><div>🌾</div><h3>Waiting for farm readings</h3><p>Submit soil and climate values to receive a crop recommendation.</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

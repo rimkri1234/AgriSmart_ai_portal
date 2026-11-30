@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Farm Map | AgriSmart AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow green-eyebrow">LOCATION</div><h1>Farm map</h1><p class="muted">Use your saved location or browser GPS to open your farm in OpenStreetMap.</p></div><span class="page-icon">⌖</span></div>
+<section class="panel">
+  <div class="form-stack">
+    <label for="map-location">Location or coordinates</label>
+    <input id="map-location" value="{{ saved_location or '' }}" placeholder="Village, district, or latitude,longitude">
+    <div class="inline-form"><button type="button" id="gps-btn" class="primary-btn">Use my GPS</button><button type="button" id="map-btn" class="secondary-btn">Open map</button></div>
+    <div id="map-status" class="hint-box">Enter a location, or allow browser location access.</div>
+  </div>
+  <iframe id="map-frame" title="Farm location map" style="width:100%;height:420px;border:0;border-radius:12px;margin-top:18px" src="https://www.openstreetmap.org/export/embed.html?bbox=84.79%2C25.35%2C85.24%2C25.76&layer=mapnik&marker=25.5941%2C85.1376"></iframe>
+</section>
+<script>
+const locationInput=document.getElementById('map-location'),statusBox=document.getElementById('map-status'),frame=document.getElementById('map-frame');
+async function openMap(query){statusBox.textContent='Loading map...';let lat=null,lon=null;if(/^\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*$/.test(query)){[lat,lon]=query.split(',').map(v=>parseFloat(v.trim()));}else{try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query));const d=await r.json();if(d&&d[0]){lat=parseFloat(d[0].lat);lon=parseFloat(d[0].lon);}}catch(e){statusBox.textContent='Could not search location. You can enter coordinates instead.';return;}}if(lat===null||lon===null){statusBox.textContent='Location not found. Try a nearby town or coordinates.';return;}const latSpan=.12,lonSpan=.12;frame.src=`https://www.openstreetmap.org/export/embed.html?bbox=${lon-lonSpan}%2C${lat-latSpan}%2C${lon+lonSpan}%2C${lat+latSpan}&layer=mapnik&marker=${lat}%2C${lon}`;statusBox.textContent='Showing '+query;}
+document.getElementById('map-btn').addEventListener('click',()=>{const q=locationInput.value.trim();if(q)openMap(q);else statusBox.textContent='Enter a location first.';});
+document.getElementById('gps-btn').addEventListener('click',()=>{if(!navigator.geolocation){statusBox.textContent='GPS is not supported by this browser.';return;}navigator.geolocation.getCurrentPosition(p=>{const q=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);locationInput.value=q;openMap(q);},()=>statusBox.textContent='Location access was denied or unavailable.',{enableHighAccuracy:true,timeout:10000});});
+</script>
+{% endblock %}
