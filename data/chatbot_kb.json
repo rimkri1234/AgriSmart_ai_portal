@@ -1,0 +1,206 @@
+[
+  {
+    "id": "greeting",
+    "category": "general",
+    "tags": [
+      "hello", "hi", "hey", "namaste", "namaskar", "pranam", "help", "who are you",
+      "नमस्ते", "नमस्कार", "प्रणाम", "हैलो", "मदद", "सहायता", "आप कौन हैं"
+    ],
+    "question_en": "Hello, how can you help me?",
+    "question_hi": "नमस्ते, आप मेरी क्या मदद कर सकते हैं?",
+    "answer_en": "Namaste! I am the AgriSmart Bilingual AI Assistant. You can ask me in English or Hindi about crop seasons (Kharif/Rabi), wheat, rice, tomato, soil NPK & pH, fertilizers (Urea/DAP/MOP), plant diseases (like Early or Late Blight), irrigation, and government farmer schemes like PM-KISAN.",
+    "answer_hi": "नमस्ते! मैं AgriSmart द्विभाषी AI सहायक हूँ। आप मुझसे हिंदी या अंग्रेजी में फसलों (गेहूं, धान, टमाटर, सरसों आदि), खरीफ-रबी मौसम, मिट्टी के NPK व pH, खाद (यूरिया, डीएपी, पोटाश), पौधों के रोग (झुलसा रोग आदि), सिंचाई और सरकारी योजनाओं (PM-KISAN) के बारे में पूछ सकते हैं।"
+  },
+  {
+    "id": "crop_seasons_india",
+    "category": "seasons",
+    "tags": [
+      "season", "kharif", "rabi", "zaid", "crop season", "when to sow", "monsoon", "winter crop",
+      "मौसम", "खरीफ", "रबी", "जायद", "फसल ऋतु", "कौन सी फसल", "कब बोएं"
+    ],
+    "question_en": "What are the main crop seasons in India?",
+    "question_hi": "भारत में मुख्य फसल मौसम (ऋतुएं) कौन-कौन से हैं?",
+    "answer_en": "India has three major cropping seasons: (1) Kharif (June–October, monsoon): Rice, maize, cotton, soybean, bajra. (2) Rabi (October–March, winter): Wheat, mustard, gram, barley, potato. (3) Zaid (March–June, summer): Watermelon, cucumber, muskmelon, moong.",
+    "answer_hi": "भारत में तीन मुख्य फसल मौसम होते हैं: (1) खरीफ (जून–अक्टूबर, मानसून): धान, मक्का, कपास, सोयाबीन, बाजरा। (2) रबी (अक्टूबर–मार्च, सर्दी): गेहूं, सरसों, चना, जौ, आलू। (3) जायद (मार्च–जून, गर्मी): तरबूज, खीरा, खरबूजा, मूंग।"
+  },
+  {
+    "id": "wheat_cultivation",
+    "category": "crops",
+    "tags": [
+      "wheat", "gehu", "gehun", "rabi", "sowing", "cri", "crown root",
+      "गेहूं", "गेहूँ", "बुवाई", "रबी", "सिंचाई", "गेहूं की खेती"
+    ],
+    "question_en": "How should I cultivate and irrigate wheat?",
+    "question_hi": "गेहूं की खेती और सिंचाई कब और कैसे करें?",
+    "answer_en": "Wheat is a major Rabi crop sown from late October to mid-November in loamy/clay-loam soil (ideal pH 6.0–7.5). First irrigation at the Crown Root Initiation (CRI) stage—about 20–25 days after sowing—is critical. Follow balanced NPK fertilization and confirm local seed varieties with your nearest Krishi Vigyan Kendra (KVK).",
+    "answer_hi": "गेहूं एक प्रमुख रबी फसल है जिसकी बुवाई अक्टूबर के अंत से मध्य नवंबर तक दोमट मिट्टी (आदर्श pH 6.0–7.5) में की जाती है। बुवाई के 20–25 दिन बाद (ताज जड़ निकलने की अवस्था / CRI) पहली सिंचाई अत्यंत महत्वपूर्ण होती है। संतुलित NPK खाद दें और क्षेत्र के अनुसार उन्नत किस्म के लिए कृषि विज्ञान केंद्र (KVK) से सलाह लें।"
+  },
+  {
+    "id": "rice_cultivation",
+    "category": "crops",
+    "tags": [
+      "rice", "paddy", "dhan", "kharif", "transplanting", "nursery",
+      "धान", "चावल", "रोपाई", "नर्सरी", "खरीफ", "धान की खेती"
+    ],
+    "question_en": "What are the key practices for rice (paddy) cultivation?",
+    "question_hi": "धान (चावल) की खेती के मुख्य नियम क्या हैं?",
+    "answer_en": "Rice is a Kharif crop suited to clay or clay-loam soils with good water retention and high humidity. Raise nursery seedlings for 21–25 days before transplanting. Maintain 2–5 cm shallow standing water during vegetative growth and drain water before harvesting. Avoid excess Urea to reduce pest and lodging risk.",
+    "answer_hi": "धान खरीफ मौसम की फसल है, जो चिकनी या भारी दोमट मिट्टी और अधिक नमी में अच्छी होती है। 21–25 दिन पुरानी पौध की रोपाई करें। वानस्पतिक वृद्धि के समय खेत में 2–5 सेमी पानी बनाए रखें और कटाई से पहले पानी निकाल दें। अधिक यूरिया डालने से बचें ताकि कीट व फसल गिरने का खतरा कम रहे।"
+  },
+  {
+    "id": "tomato_cultivation",
+    "category": "crops",
+    "tags": [
+      "tomato", "tamatar", "vegetable", "nursery", "staking",
+      "टमाटर", "टमाटर की खेती", "सब्जी", "रोपाई"
+    ],
+    "question_en": "How to grow healthy tomato crops?",
+    "question_hi": "टमाटर की अच्छी फसल कैसे उगाएं?",
+    "answer_en": "Tomato grows well in well-drained sandy-loam to clay-loam soil with pH 6.0–7.0 and moderate temperatures (20–28°C). Transplant 25–30 day old seedlings, provide staking/support for indeterminate varieties, avoid waterlogging, and inspect lower leaves regularly for Early or Late Blight symptoms.",
+    "answer_hi": "टमाटर अच्छी जल निकासी वाली दोमट मिट्टी (pH 6.0–7.0) और 20–28°C तापमान में अच्छा उगता है। 25–30 दिन की पौध की रोपाई करें, पौधों को सहारा (स्टेकिंग) दें, खेत में पानी जमा न होने दें और अगेती या पछेती झुलसा रोग के लिए पत्तियों की नियमित जांच करें।"
+  },
+  {
+    "id": "maize_cultivation",
+    "category": "crops",
+    "tags": [
+      "maize", "corn", "makka", "bhutta", "kharif",
+      "मक्का", "भुट्टा", "मक्का की खेती", "जल निकासी"
+    ],
+    "question_en": "What soil and care does maize require?",
+    "question_hi": "मक्का की फसल के लिए कैसी मिट्टी और देखभाल चाहिए?",
+    "answer_en": "Maize prefers well-drained, fertile loamy soil with pH 5.5–7.5 and cannot tolerate standing water. Ensure proper drainage during monsoon, apply basal Phosphorus and Potassium at sowing, and split Nitrogen applications at knee-high and tasseling stages.",
+    "answer_hi": "मक्का के लिए अच्छी जल निकासी वाली उपजाऊ दोमट मिट्टी (pH 5.5–7.5) सबसे उपयुक्त होती है; खेत में पानी रुकना नुकसानदायक है। बुवाई के समय फास्फोरस व पोटाश दें तथा नाइट्रोजन (यूरिया) को घुटने तक ऊंचाई और भुट्टा निकलने की अवस्था में विभाजित करके दें।"
+  },
+  {
+    "id": "mustard_cultivation",
+    "category": "crops",
+    "tags": [
+      "mustard", "sarson", "oilseed", "rabi", "sulphur", "aphid",
+      "सरसों", "तिलहन", "सरसों की खेती", "माहू", "सल्फर"
+    ],
+    "question_en": "What are important tips for mustard cultivation?",
+    "question_hi": "सरसों की खेती के लिए जरूरी बातें क्या हैं?",
+    "answer_en": "Mustard is a Rabi oilseed crop sown in October in cool, dry weather. Sulphur is especially important for oil content in mustard. Watch for aphid (mahu) infestation during cloudy winter weather and irrigate lightly at pre-flowering and pod-filling stages.",
+    "answer_hi": "सरसों रबी मौसम की प्रमुख तिलहन फसल है जिसकी बुवाई अक्टूबर में की जाती है। तेल की मात्रा बढ़ाने के लिए सल्फर (गंधक) बहुत उपयोगी होता है। बादल वाले मौसम में माहू (चेपा) कीट से बचाव करें और फूल आने व फली बनते समय हल्की सिंचाई करें।"
+  },
+  {
+    "id": "tomato_early_blight",
+    "category": "disease",
+    "tags": [
+      "early blight", "alternaria", "concentric rings", "target spot", "brown spot", "tomato disease",
+      "अगेती झुलसा", "झुलसा रोग", "भूरे धब्बे", "टमाटर रोग", "पत्ती धब्बा"
+    ],
+    "question_en": "What is Tomato Early Blight and how to manage it?",
+    "question_hi": "टमाटर का अगेती झुलसा (Early Blight) क्या है और इसकी रोकथाम कैसे करें?",
+    "answer_en": "Early Blight (Alternaria solani) causes dark brown spots with concentric target-like rings on older lower leaves, often with yellow halos. Management: remove infected lower leaves, avoid overhead watering, practice crop rotation, and consult an agriculture officer before spraying recommended fungicides (e.g., Mancozeb or Chlorothalonil). You can also upload a leaf photo on the Crop Disease page for AI screening.",
+    "answer_hi": "अगेती झुलसा (Alternaria solani) में टमाटर की पुरानी निचली पत्तियों पर गहरे भूरे रंग के गोल छल्लेदार धब्बे (टारगेट जैसे) और पीलापन दिखता है। रोकथाम: संक्रमित निचली पत्तियां हटाएं, ऊपर से पानी न डालें, फसल चक्र अपनाएं और कृषि अधिकारी की सलाह से अनुशंसित फफूंदनाशी का छिड़काव करें। आप पोर्टल के Crop Disease पेज पर पत्ती की फोटो अपलोड करके जांच भी कर सकते हैं।"
+  },
+  {
+    "id": "tomato_late_blight",
+    "category": "disease",
+    "tags": [
+      "late blight", "phytophthora", "water soaked", "black lesion", "white mold", "blight",
+      "पछेती झुलसा", "काला धब्बा", "फफूंद", "झुलसा", "टमाटर की पत्ती"
+    ],
+    "question_en": "How to identify and control Late Blight?",
+    "question_hi": "पछेती झुलसा (Late Blight) की पहचान और नियंत्रण कैसे करें?",
+    "answer_en": "Late Blight (Phytophthora infestans) spreads rapidly in cool, wet, humid weather, causing irregular water-soaked dark green to brown-black patches on leaves and stems with white fungal growth underneath. Immediately remove severely affected plants, improve air circulation, avoid evening irrigation, and consult a KVK/agriculture expert promptly for targeted fungicide guidance.",
+    "answer_hi": "पछेती झुलसा (Phytophthora infestans) ठंडे और नमी वाले मौसम में तेजी से फैलता है। इसमें पत्तियों और तने पर पानी से भीगे गहरे हरे या काले-भूरे धब्बे और पत्ती के नीचे सफेद फफूंद दिखती है। प्रभावित हिस्से तुरंत हटाएं, हवा का आवागमन बढ़ाएं, शाम को सिंचाई न करें और तुरंत कृषि विशेषज्ञ/KVK से संपर्क करें।"
+  },
+  {
+    "id": "tomato_septoria_leaf_spot",
+    "category": "disease",
+    "tags": [
+      "septoria", "leaf spot", "small circular spots", "gray center",
+      "सेप्टोरिया", "पत्ती धब्बा रोग", "छोटे धब्बे"
+    ],
+    "question_en": "What causes Septoria Leaf Spot on tomato?",
+    "question_hi": "टमाटर में सेप्टोरिया लीफ स्पॉट (पत्ती धब्बा) रोग क्या है?",
+    "answer_en": "Septoria Leaf Spot shows many small circular spots with dark borders and grayish-white centers on lower leaves, leading to yellowing and leaf drop. Control by mulching soil to prevent rain splash, pruning lower infected leaves, cleaning plant debris after harvest, and seeking local expert advice for protective sprays.",
+    "answer_hi": "सेप्टोरिया लीफ स्पॉट में निचली पत्तियों पर छोटे गोल धब्बे (किनारे गहरे और बीच में भूरे-सफेद) बनते हैं जिससे पत्तियां पीली होकर गिरने लगती हैं। मिट्टी पर मल्चिंग करें ताकि बारिश की छींटों से संक्रमण न फैले, संक्रमित पत्तियां हटाएं और फसल अवशेष साफ रखें।"
+  },
+  {
+    "id": "soil_npk_importance",
+    "category": "soil",
+    "tags": [
+      "npk", "nitrogen", "phosphorus", "potassium", "soil nutrients", "macronutrients",
+      "एनपीके", "नाइट्रोजन", "फास्फोरस", "पोटाश", "पोषक तत्व", "मिट्टी के तत्व"
+    ],
+    "question_en": "What is the role of Nitrogen, Phosphorus, and Potassium (NPK) in soil?",
+    "question_hi": "मिट्टी में नाइट्रोजन, फास्फोरस और पोटाश (NPK) का क्या काम है?",
+    "answer_en": "Nitrogen (N) drives leafy vegetative growth and green chlorophyll; deficiency turns older leaves yellow. Phosphorus (P) supports strong root development, flowering, and seed formation. Potassium (K) strengthens disease resistance, water regulation, and grain/fruit quality. You can record your NPK values in the Soil Health page and check Fertilizer Recommendation.",
+    "answer_hi": "नाइट्रोजन (N) पत्तियों की बढ़वार और हरियाली के लिए जरूरी है (कमी से पुरानी पत्तियां पीली पड़ती हैं)। फास्फोरस (P) जड़ों के विकास, फूल और बीज बनने में मदद करता है। पोटाश (K) रोग प्रतिरोधक क्षमता, पानी के संतुलन और दाने/फल की गुणवत्ता बढ़ाता है। आप पोर्टल के Soil Health पेज पर अपनी रीडिंग सेव कर सकते हैं।"
+  },
+  {
+    "id": "soil_ph_management",
+    "category": "soil",
+    "tags": [
+      "ph", "soil ph", "acidic", "alkaline", "lime", "gypsum", "saline",
+      "पीएच", "अम्लीय मिट्टी", "क्षारीय मिट्टी", "चूना", "जिप्सम", "मिट्टी की जांच"
+    ],
+    "question_en": "What is ideal soil pH and how to fix acidic or alkaline soil?",
+    "question_hi": "मिट्टी का आदर्श pH कितना होना चाहिए और अम्लीय या क्षारीय मिट्टी कैसे सुधारें?",
+    "answer_en": "Most crops grow best in neutral to slightly acidic soil (pH 6.0–7.5). If soil is too acidic (pH < 6.0), agricultural lime can help raise pH. If soil is alkaline/sodic (pH > 8.0), adding organic compost/FYM and gypsum (after soil testing) helps improve soil structure and nutrient availability.",
+    "answer_hi": "अधिकांश फसलों के लिए मिट्टी का आदर्श pH 6.0 से 7.5 के बीच होता है। यदि मिट्टी अम्लीय (pH < 6.0) है तो कृषि चूना (Lime) उपयोगी होता है। यदि मिट्टी क्षारीय (pH > 8.0) है तो गोबर की सड़ी खाद/कम्पोस्ट और मिट्टी जांच के अनुसार जिप्सम का उपयोग करना लाभदायक होता है।"
+  },
+  {
+    "id": "fertilizer_usage_urea_dap",
+    "category": "fertilizer",
+    "tags": [
+      "fertilizer", "urea", "dap", "mop", "potash", "organic", "compost", "khad", "dosage",
+      "खाद", "उर्वरक", "यूरिया", "डीएपी", "पोटाश", "जैविक खाद", "कम्पोस्ट"
+    ],
+    "question_en": "How should farmers use Urea, DAP, and Potash safely?",
+    "question_hi": "यूरिया, डीएपी और पोटाश खाद का सही उपयोग कैसे करें?",
+    "answer_en": "Avoid applying Urea/DAP blindly without a soil test. DAP supplies Phosphorus and some Nitrogen and is usually applied as a basal dose at sowing. Urea supplies Nitrogen and works best in 2–3 split doses rather than all at once. Combine chemical fertilizers with organic FYM/vermicompost for long-term soil fertility, and check the portal's Fertilizer Recommendation tool.",
+    "answer_hi": "बिना मिट्टी जांच के यूरिया या डीएपी अधिक मात्रा में न डालें। डीएपी (फास्फोरस व थोड़ा नाइट्रोजन) आमतौर पर बुवाई के समय आधार खाद के रूप में दिया जाता है। यूरिया (नाइट्रोजन) को एक साथ डालने के बजाय 2–3 किस्तों में बांटकर दें। रासायनिक खाद के साथ गोबर की खाद या वर्मीकम्पोस्ट जरूर मिलाएं।"
+  },
+  {
+    "id": "irrigation_methods",
+    "category": "irrigation",
+    "tags": [
+      "irrigation", "water", "drip", "sprinkler", "sinchai", "water saving",
+      "सिंचाई", "पानी", "टपक सिंचाई", "ड्रिप", "फव्वारा", "स्प्रिंकलर"
+    ],
+    "question_en": "Which irrigation methods save water and improve crop yield?",
+    "question_hi": "पानी बचाने और बेहतर उपज के लिए कौन सी सिंचाई विधि अच्छी है?",
+    "answer_en": "Drip irrigation and sprinkler irrigation save 30–60% water compared to flood irrigation and reduce weed growth. Drip irrigation delivers water directly to plant roots and is ideal for vegetables, fruits, and cotton, while sprinklers work well for wheat, pulses, and mustard. Irrigate early morning or evening to minimize evaporation.",
+    "answer_hi": "बाढ़ सिंचाई की तुलना में टपक (ड्रिप) और फव्वारा (स्प्रिंकलर) सिंचाई से 30–60% पानी बचता है और खरपतवार भी कम होते हैं। सब्जियों, फलों और कपास के लिए ड्रिप सिंचाई तथा गेहूं, दालों और सरसों के लिए स्प्रिंकलर बहुत प्रभावी है। वाष्पीकरण कम करने के लिए सुबह या शाम को सिंचाई करें।"
+  },
+  {
+    "id": "organic_soil_preparation",
+    "category": "soil",
+    "tags": [
+      "soil preparation", "ploughing", "tillage", "compost", "fym", "green manure", "vermicompost",
+      "खेत की तैयारी", "जुताई", "गोबर की खाद", "हरी खाद", "वर्मीकम्पोस्ट", "जैविक खेती"
+    ],
+    "question_en": "How should I prepare the field before sowing?",
+    "question_hi": "बुवाई से पहले खेत और मिट्टी की तैयारी कैसे करें?",
+    "answer_en": "Start with deep summer ploughing to expose soil-borne pests and weeds to sunlight, followed by 2–3 harrowings and levelling for uniform irrigation. Incorporate 5–10 tonnes/hectare of well-decomposed farmyard manure (FYM) or compost 2–3 weeks before sowing to boost soil microbes and moisture retention.",
+    "answer_hi": "बुवाई से पहले गहरी जुताई करें ताकि मिट्टी के कीट और खरपतवार धूप से नष्ट हो जाएं, फिर 2–3 बार हैरो चलाकर खेत समतल करें। बुवाई से 2–3 सप्ताह पहले अच्छी तरह सड़ी गोबर की खाद या कम्पोस्ट मिट्टी में मिलाने से नमी और उपजाऊ शक्ति बढ़ती है।"
+  },
+  {
+    "id": "govt_schemes_india",
+    "category": "schemes",
+    "tags": [
+      "scheme", "yojana", "pm kisan", "pmfby", "fasal bima", "soil health card", "kcc", "enam", "subsidy",
+      "योजना", "सरकारी योजना", "पीएम किसान", "फसल बीमा", "किसान क्रेडिट कार्ड", "मृदा स्वास्थ्य कार्ड", "सब्सिडी"
+    ],
+    "question_en": "What are major Indian government schemes for farmers?",
+    "question_hi": "भारतीय किसानों के लिए प्रमुख सरकारी योजनाएं कौन सी हैं?",
+    "answer_en": "Key central schemes include: (1) PM-KISAN (income support of ₹6,000/year in three installments), (2) PM Fasal Bima Yojana (PMFBY) for crop loss insurance, (3) Kisan Credit Card (KCC) for low-interest crop loans, (4) Soil Health Card for NPK/pH testing, and (5) e-NAM for online mandi trading. Visit the Government Schemes page on this portal for official links.",
+    "answer_hi": "किसानों के लिए प्रमुख सरकारी योजनाएं: (1) PM-KISAN (सालाना ₹6,000 की आर्थिक सहायता), (2) प्रधानमंत्री फसल बीमा योजना (PMFBY) फसल नुकसान बीमा, (3) किसान क्रेडिट कार्ड (KCC) कम ब्याज पर कृषि ऋण, (4) मृदा स्वास्थ्य कार्ड (मिट्टी जांच), और (5) e-NAM ऑनलाइन मंडी। आधिकारिक लिंक के लिए पोर्टल का Government Schemes पेज देखें।"
+  },
+  {
+    "id": "portal_features_guide",
+    "category": "portal",
+    "tags": [
+      "portal", "agrismart", "how to use", "features", "crop recommendation", "disease detection", "weather",
+      "पोर्टल", "कैसे उपयोग करें", "सुविधाएं", "फसल सुझाव", "रोग पहचान", "मौसम"
+    ],
+    "question_en": "What features are available in the AgriSmart AI portal?",
+    "question_hi": "AgriSmart AI पोर्टल में कौन-कौन सी सुविधाएं उपलब्ध हैं?",
+    "answer_en": "AgriSmart AI integrates: (1) Crop Disease Detection (upload leaf photos for CNN analysis), (2) Crop Recommendation (ML predictions using N, P, K, pH, temperature, humidity & rainfall), (3) Soil Health tracking, (4) Fertilizer Recommendation, (5) Weather Information, (6) Government Schemes, and (7) this Bilingual AI Chatbot with Hindi/English voice support.",
+    "answer_hi": "AgriSmart AI पोर्टल में ये सुविधाएं हैं: (1) फसल रोग पहचान (पत्ती की फोटो से AI जांच), (2) फसल अनुशंसा (मिट्टी व मौसम के आधार पर), (3) मृदा स्वास्थ्य रिकॉर्ड, (4) खाद सुझाव, (5) मौसम की जानकारी, (6) सरकारी योजनाएं, और (7) हिंदी/अंग्रेजी आवाज व टेक्स्ट वाला यह AI चैटबॉट।"
+  }
+]
